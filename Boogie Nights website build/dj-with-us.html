@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DJ With Us | Join the Boogie Nights Team</title>
-<meta name="description" content="Experienced DJ looking for more gigs? Join Boogie Nights and play weddings and events at great venues across Sussex, Surrey and London.">
+<title>DJ Agency | Apply to Join Boogie Nights</title>
+<meta name="description" content="DJs, apply to join the Boogie Nights agency. Get booked for weddings, parties and corporate events across Sussex, Surrey and London.">
 <link rel="canonical" href="https://boogienightsdj.co.uk/dj-with-us.html">
-<meta property="og:title" content="DJ With Us | Join the Boogie Nights Team">
-<meta property="og:description" content="Experienced DJ looking for more gigs? Join Boogie Nights and play weddings and events at great venues across Sussex, Surrey and London.">
+<meta property="og:title" content="DJ Agency | Apply to Join Boogie Nights">
+<meta property="og:description" content="DJs, apply to join the Boogie Nights agency. Get booked for weddings, parties and corporate events across Sussex, Surrey and London.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://boogienightsdj.co.uk/dj-with-us.html">
 <meta name="theme-color" content="#1C1B22">
@@ -20,12 +20,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar">
-  <div class="container">
-    <span class="areas">Wedding &amp; event DJ &middot; Sussex &middot; Surrey &middot; London</span>
-    <span><a href="tel:07950336089"><i class="ti ti-phone" aria-hidden="true"></i> 07950 336089</a></span>
-  </div>
-</div>
 <header class="site-header">
   <div class="container">
     <a class="logo" href="index.html" aria-label="Boogie Nights home">
@@ -35,115 +29,192 @@
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
+      <a href="weddings.html">Weddings &amp; Corporate</a>
+      <a href="parties.html">Discos &amp; Parties</a>
       <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="where-i-work.html">Where I Work</a>
-      <a href="event-advice.html">Event Advice</a>
+      <a href="where-i-work.html">Our Work</a>
+      <a href="dj-with-us.html" aria-current="page">DJ Agency</a>
       <a class="nav-cta" href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="page-head dark">
+<section class="hero hero-v2 hero-agency">
+  <img class="hero-bg" src="images/boogie-nights-gold-setup.webp" alt="" aria-hidden="true">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <h1>DJs, let's work <em>together</em></h1>
+    <p class="lead">Boogie Nights is growing into a small team of DJs I trust. I bring in the bookings, you bring the music.</p>
+    <div class="hero-card agency-card" id="apply">
+      <div class="hero-card-head">
+        <h2>Apply to join</h2>
+        <p>Tell me a bit about you and I'll be in touch to arrange a chat.</p>
+      </div>
+      <!-- Netlify Forms: this works once the site is live on Netlify. Applications appear under Forms > dj-application. -->
+      <form class="form hero-form" name="dj-application" action="#" method="post" data-netlify="true" netlify-honeypot="bot-field" data-check data-hide-on-success novalidate>
+        <input type="hidden" name="form-name" value="dj-application">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <div class="field"><label for="d-name">Your name *</label><input id="d-name" name="name" type="text" autocomplete="name" required><p class="error">Enter your name</p></div>
+        <div class="field"><label for="d-phone">Phone *</label><input id="d-phone" name="phone" type="tel" autocomplete="tel" required><p class="error">Enter your phone number</p></div>
+        <div class="field"><label for="d-email">Email *</label><input id="d-email" name="email" type="email" autocomplete="email" required><p class="error">Enter a valid email address</p></div>
+        <div class="field"><label for="d-base">Where are you based? *</label><input id="d-base" name="based_in" type="text" placeholder="Town or postcode" required><p class="error">Tell me where you're based</p></div>
+        <div class="field"><label for="d-years">How long have you been DJing? *</label>
+          <select id="d-years" name="years_djing" required>
+            <option value="">Choose one</option>
+            <option>Less than 2 years</option>
+            <option>2 to 5 years</option>
+            <option>5 to 10 years</option>
+            <option>Over 10 years</option>
+          </select>
+          <p class="error">Choose one</p>
+        </div>
+        <div class="field"><label for="d-travel">How far will you travel?</label>
+          <select id="d-travel" name="travel">
+            <option value="">Choose one</option>
+            <option>Up to 20 miles</option>
+            <option>Up to 40 miles</option>
+            <option>Anywhere in Sussex, Surrey and London</option>
+          </select>
+        </div>
+        <fieldset class="field full choice-group">
+          <legend>Events you play</legend>
+          <label class="choice"><input type="checkbox" name="events" value="Weddings"><span>Weddings</span></label>
+          <label class="choice"><input type="checkbox" name="events" value="Parties"><span>Parties</span></label>
+          <label class="choice"><input type="checkbox" name="events" value="Corporate"><span>Corporate</span></label>
+          <label class="choice"><input type="checkbox" name="events" value="Proms and school events"><span>Proms and school events</span></label>
+          <label class="choice"><input type="checkbox" name="events" value="Hosting and MC"><span>Hosting and MC</span></label>
+        </fieldset>
+        <div class="field"><label for="d-kit">Do you have your own equipment?</label>
+          <select id="d-kit" name="own_equipment">
+            <option value="">Choose one</option>
+            <option>Yes, sound and lighting</option>
+            <option>Sound only</option>
+            <option>No</option>
+          </select>
+        </div>
+        <div class="field"><label for="d-pli">Public liability insurance?</label>
+          <select id="d-pli" name="insurance">
+            <option value="">Choose one</option>
+            <option>Yes</option>
+            <option>Not yet</option>
+          </select>
+        </div>
+        <div class="field full"><label for="d-links">Links to mixes, videos or socials</label><input id="d-links" name="links" type="text" placeholder="Instagram, SoundCloud, YouTube or your website"></div>
+        <div class="field full"><label for="d-about">Tell me about you</label><textarea id="d-about" name="about" placeholder="Your style, the kind of events you love, and why you'd like to work with Boogie Nights"></textarea></div>
+        <div class="full hero-submit"><button class="btn btn-gold" type="submit">Send application</button><span class="hero-note">I read every application myself.</span></div>
+      </form>
+      <div class="form-success thank-you" role="status" tabindex="-1">
+        <h3>Thanks for applying</h3>
+        <p>I'll be in touch soon to arrange a chat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section agency-intro">
+  <div class="container narrow center">
+    <h2>A note from <em class="gold">David</em></h2>
+    <p class="agency-note">I've been DJing weddings and parties for over 20 years, and these days I get more enquiries than one DJ can cover. Rather than turn people away, I want to pass that work to good DJs. I'm not after the biggest names. I'm after people who are reliable, friendly and look after a client the way I would.</p>
+  </div>
+</section>
+
+<section class="section ivory" id="how">
   <div class="container">
-    <p class="kicker">DJ with us</p>
-    <h1>Great gigs, <em>without chasing clients</em></h1>
-    <p class="lead">Boogie Nights brings the work. You bring the music.</p>
+    <h2 class="center" style="margin-bottom:36px">How it <em class="gold">works</em></h2>
+    <div class="steps">
+      <div class="step"><h4>Apply</h4><p>Fill in the short form below. It takes about two minutes.</p></div>
+      <div class="step"><h4>We have a chat</h4><p>I'll call you for a proper conversation, and we'll meet up so I can hear how you work.</p></div>
+      <div class="step"><h4>Get booked</h4><p>When a job suits you, I'll offer it to you. I look after the client and the payment, you play the night.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="container">
-    <div class="grid-3">
-      <div class="card"><i class="ti ti-calendar-event" style="font-size:1.8rem;color:var(--gold)" aria-hidden="true"></i><h3>How it works</h3><p>I take the enquiry, match it to the right DJ, and look after the client and payment. You turn up, play and make the night.</p></div>
-      <div class="card"><i class="ti ti-checklist" style="font-size:1.8rem;color:var(--gold)" aria-hidden="true"></i><h3>What I look for</h3><p>Experience, your own equipment, public liability insurance, reliability, and the ability to read a room of all ages.</p></div>
-      <div class="card"><i class="ti ti-building-castle" style="font-size:1.8rem;color:var(--gold)" aria-hidden="true"></i><h3>Where you'll play</h3><p>Weddings, parties and corporate events across Sussex, Surrey and London, including well-known venues.</p></div>
+  <div class="container split">
+    <div class="media mid"><img src="images/boogie-nights-colour-setup.webp" alt="Boogie Nights DJ setup with colourful lighting" loading="lazy"></div>
+    <div>
+      <h2>What I <em class="gold">look for</em></h2>
+      <ul class="host-list agency-list">
+        <li><strong>Reliability.</strong> On time, every time, and you answer your phone.</li>
+        <li><strong>Your own kit.</strong> Decent sound and lighting that's PAT tested.</li>
+        <li><strong>Public liability insurance.</strong> Most venues ask for it.</li>
+        <li><strong>You can read a room.</strong> From the first dance to a packed floor of all ages.</li>
+        <li><strong>A friendly face.</strong> You'll be representing Boogie Nights, so clients should feel looked after.</li>
+      </ul>
+      <p class="agency-small">Work across Sussex, Surrey and London, including weddings, parties and corporate events at well-known venues.</p>
     </div>
-    <p class="center price-note" style="margin-top:20px">[Add how pay works, e.g. fixed fee per booking or percentage split]</p>
   </div>
 </section>
 
 <section class="section ivory">
   <div class="container narrow">
-    <div class="center" style="margin-bottom:28px">
-      <p class="kicker">Apply</p>
-      <h2>Join the <em class="gold">team</em></h2>
+    <h2 class="center" style="margin-bottom:28px">Questions</h2>
+    <div class="faq">
+      <details><summary>Do I need to be a full-time DJ?</summary><p>No. Plenty of great DJs do it alongside another job. What matters is that you're reliable on the dates you take.</p></details>
+      <details><summary>How are jobs given out?</summary><p>[David to confirm: e.g. by area, availability and the style of event.]</p></details>
+      <details><summary>How does pay work?</summary><p>[David to confirm: e.g. a fixed fee per booking, paid within a set number of days.]</p></details>
+      <details><summary>Do I play as Boogie Nights?</summary><p>[David to confirm: whether DJs play under the Boogie Nights name and what to wear.]</p></details>
+      <details><summary>What if I need to cancel?</summary><p>[David to confirm the cancellation policy.]</p></details>
     </div>
-    <form class="form" action="#" method="post" data-check novalidate>
-      <div class="field"><label for="d-name">Your name *</label><input id="d-name" name="name" type="text" required><p class="error">Enter your name</p></div>
-      <div class="field"><label for="d-email">Email *</label><input id="d-email" name="email" type="email" required><p class="error">Enter a valid email address</p></div>
-      <div class="field"><label for="d-phone">Phone</label><input id="d-phone" name="phone" type="tel"></div>
-      <div class="field"><label for="d-areas">Areas you cover</label><input id="d-areas" name="areas" type="text" placeholder="Brighton, Crawley, Horsham"></div>
-      <div class="field full"><label for="d-exp">Experience and equipment</label><textarea id="d-exp" name="experience"></textarea></div>
-      <div class="field full"><label for="d-links">Links to mixes, videos or socials</label><input id="d-links" name="links" type="text"></div>
-      <div class="full"><button class="btn btn-dark" type="submit">Send application</button></div>
-    </form>
-    <div class="form-success" role="status">Thanks for applying! I'll be in touch. (Preview only: connect a form service to receive applications.)</div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow faq">
-    <details><summary>How are jobs allocated?</summary><p>[David to confirm: e.g. by area, availability and the style of event.]</p></details>
-    <details><summary>How does pay work?</summary><p>[David to confirm.]</p></details>
-    <details><summary>What if I need to cancel?</summary><p>[David to confirm the cancellation policy.]</p></details>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="index.html" aria-label="Boogie Nights home" style="text-align:left">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Boogie Nights home">
           <div class="logo-word">Boogie <em>Nights</em></div>
-          <div class="logo-strap" style="justify-content:flex-start"><span class="rule"></span><span class="txt">DJ &amp; EVENTS</span><span class="rule"></span></div>
+          <div class="logo-strap"><span class="rule"></span><span class="txt">DJ &amp; EVENTS</span><span class="rule"></span></div>
         </a>
-        <p style="margin-top:16px;color:var(--ink-soft)">Wedding and event DJ based in Haywards Heath, covering Sussex, Surrey and London for over 20 years.</p>
-        <a class="google-badge" href="#" title="Add the Google review link here"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Five-star reviews &middot; Leave a review</a>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="where-i-work.html">Where I Work</a></li>
-          <li><a href="event-advice.html">Event Advice</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Venues</h4>
-        <ul>
-          <li><a href="hartsfield-manor-dj.html">Hartsfield Manor DJ</a></li>
-          <li><a href="denbies-dj.html">Denbies Wine Estate DJ</a></li>
-          <li><a href="dj-with-us.html">DJs: work with me</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Get in touch</h4>
-        <ul>
-          <li><a href="tel:07950336089">07950 336089</a></li>
-          <li><a href="mailto:david@boogienights.me">david@boogienights.me</a></li>
-          <li>Haywards Heath, West Sussex</li>
-        </ul>
+        <p>Wedding, party and event DJ based in Haywards Heath, covering Sussex, Surrey and London for over 20 years.</p>
         <div class="socials">
           <a href="https://www.instagram.com/boogie_nights_events/" aria-label="Instagram" target="_blank" rel="noopener"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
           <a href="https://www.facebook.com/profile.php?id=100063738316602&sk=reviews" aria-label="Facebook" target="_blank" rel="noopener"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
           <a href="https://wa.me/447950336089" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
         </div>
       </div>
+      <nav class="footer-col" aria-label="Footer">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="weddings.html">Weddings &amp; Corporate</a></li>
+          <li><a href="parties.html">Discos &amp; Parties</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="where-i-work.html">Our Work</a></li>
+          <li><a href="dj-with-us.html">DJ Agency</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Venues</h4>
+        <ul>
+          <li><a href="hartsfield-manor-dj.html">Hartsfield Manor</a></li>
+          <li><a href="denbies-dj.html">Denbies Wine Estate</a></li>
+          <li><a href="dj-with-us.html">DJs: join the agency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <ul class="footer-contact">
+          <li><i class="ti ti-phone" aria-hidden="true"></i><a href="tel:07950336089">07950 336089</a></li>
+          <li><i class="ti ti-mail" aria-hidden="true"></i><a href="mailto:david@boogienights.me">david@boogienights.me</a></li>
+          <li><i class="ti ti-map-pin" aria-hidden="true"></i><span>Haywards Heath, West Sussex</span></li>
+        </ul>
+        <a class="footer-review" href="#" title="Add the Google review link here"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Leave us a review</a>
+      </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> Boogie Nights DJ &middot; David Dodd</span>
-      <span><a href="privacy-policy.html">Privacy policy</a></span>
+      <a href="privacy-policy.html">Privacy policy</a>
     </div>
   </div>
 </footer>
 <nav class="mobile-actions" aria-label="Quick contact">
   <a href="tel:07950336089"><i class="ti ti-phone" aria-hidden="true"></i>Call</a>
   <a href="https://wa.me/447950336089" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>WhatsApp</a>
-  <a href="contact.html"><i class="ti ti-calendar" aria-hidden="true"></i>Check date</a>
+  <a href="index.html#enquire"><i class="ti ti-calendar" aria-hidden="true"></i>Check date</a>
 </nav>
 <script src="js/main.js"></script>
 </body>

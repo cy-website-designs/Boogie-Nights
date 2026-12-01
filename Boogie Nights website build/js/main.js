@@ -90,3 +90,6 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+// preselect event type from links like index.html?type=Birthday%20party#enquire
+(function(){var t=new URLSearchParams(location.search).get('type');var sel=document.getElementById('h-type');if(!t||!sel)return;for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===t||sel.options[i].text===t){sel.selectedIndex=i;sel.dispatchEvent(new Event('change'));break;}}})();
