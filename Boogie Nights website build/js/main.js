@@ -93,3 +93,45 @@
 
 // preselect event type from links like index.html?type=Birthday%20party#enquire
 (function(){var t=new URLSearchParams(location.search).get('type');var sel=document.getElementById('h-type');if(!t||!sel)return;for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===t||sel.options[i].text===t){sel.selectedIndex=i;sel.dispatchEvent(new Event('change'));break;}}})();
+
+// Venue logos in the "Trusted by" strip: show the logo once its file loads; otherwise keep the venue name
+(function(){document.querySelectorAll('.trust-logo').forEach(function(img){
+  function ok(){ img.hidden=false; var n=img.nextElementSibling; if(n) n.hidden=true; }
+  function fail(){ img.remove(); }
+  if (img.complete && img.naturalWidth) ok(); else { img.addEventListener('load', ok); img.addEventListener('error', fail); }
+  img.removeAttribute('loading');
+});})();
+
+// "Trusted by" strip: once logos have loaded (or fallen back to names), copy the list so it can scroll in a seamless loop
+window.addEventListener('load', function () {
+  var wrap = document.querySelector('.trust-marquee'); if (!wrap) return;
+  var list = wrap.querySelector('.trust-list'); if (!list) return;
+  var originals = Array.prototype.slice.call(list.children);
+  var setWidth = list.scrollWidth || 1;
+  var sets = 2 * Math.max(1, Math.ceil(wrap.clientWidth / setWidth)); // enough copies to fill any screen, always an even number
+  for (var k = 1; k < sets; k++) {
+    originals.forEach(function (li) { var copy = li.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); list.appendChild(copy); });
+  }
+  list.style.animationDuration = (16 * sets) + 's'; // same speed however many copies
+  wrap.classList.add('is-moving');
+});
+
+// Subtle scroll animation: sections' headings and cards fade up as they come into view.
+// Content is only hidden once this script runs, so nothing disappears if JavaScript is off.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var selectors = ['main .section h2', 'main .section .lead', '.path', '.why-card', '.review-card-v2', '.steps-visual .step', '.gallery-grid .media', '.pkg', '.venue', '.addon', '.tile', '.ptile', '.faq details', '.cta-slim .container'];
+  var items = document.querySelectorAll(selectors.join(','));
+  var seen = new Map();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) {
+    if (el.closest('.hero, .theme-hero, .page-head')) return; // the top of each page shows straight away
+    var parent = el.parentElement, n = seen.get(parent) || 0; seen.set(parent, n + 1);
+    el.style.setProperty('--reveal-delay', Math.min(n, 4) * 0.08 + 's'); // gentle stagger within a row
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();

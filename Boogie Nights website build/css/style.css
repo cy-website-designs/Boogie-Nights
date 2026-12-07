@@ -511,14 +511,16 @@ em, .italic { font-style: italic; }
 }
 @media (max-width: 1100px) and (min-width: 981px) { .nav a { font-size: .68rem; } .nav { gap: 18px; } }
 
-/* ---------- Centred header (desktop) ---------- */
+/* ---------- Header (desktop): logo far left, menu on the right ---------- */
 @media (min-width: 981px) {
-  .site-header .container { flex-direction: column; justify-content: center; gap: 14px; min-height: 0; padding-top: 18px; padding-bottom: 14px; }
+  .site-header .container { max-width: none; padding-left: 40px; padding-right: 40px; flex-direction: row; justify-content: space-between; align-items: center; gap: 32px; min-height: 0; padding-top: 16px; padding-bottom: 16px; }
+  .site-header .logo { flex: none; margin-right: auto; }
   .site-header .logo-word { font-size: 2.2rem; }
-  .nav { justify-content: center; flex-wrap: wrap; gap: 8px 30px; }
-  .nav a.nav-cta { margin-left: 6px; }
+  .nav { justify-content: flex-end; flex-wrap: nowrap; gap: 26px; }
+  .nav a { white-space: nowrap; }
+  .nav a.nav-cta { margin-left: 4px; }
 }
-@media (max-width: 1100px) and (min-width: 981px) { .nav { gap: 8px 22px; } }
+@media (max-width: 1240px) and (min-width: 981px) { .nav { gap: 16px; } .nav a { font-size: .66rem; letter-spacing: .1em; } .site-header .logo-word { font-size: 1.9rem; } }
 
 /* ---------- Trusted by (refined) ---------- */
 .trust { background: var(--ivory); border: 0; border-bottom: 1px solid var(--line); }
@@ -695,3 +697,307 @@ em, .italic { font-style: italic; }
   .trust-list li { white-space: nowrap; line-height: 1.2; padding: 4px clamp(16px, 2.6vw, 40px); }
 }
 .trust { border-bottom: 0; }
+
+/* ===== Homepage: tighter, more compact layout (7 Dec) ===== */
+/* Top hero: less height, slightly smaller heading and form card */
+.hero-plain .hero-inner { padding-top: 34px; padding-bottom: 38px; }
+.hero-plain h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 6px; }
+.hero-plain .lead { margin-bottom: 20px; font-size: 1rem; }
+.hero-plain .hero-card { max-width: 880px; padding: 22px 28px 22px; }
+.hero-plain .hero-card-head { padding-bottom: 12px; margin-bottom: 16px; }
+.hero-plain .hero-card-head h2 { font-size: 1.6rem; }
+/* Smaller gap between "Trusted by leading venues" and "What are you planning?" */
+.trust .container { padding-top: 32px; padding-bottom: 30px; }
+.trust + .section { padding-top: 44px; }
+/* Weddings / parties cards: same design, slightly smaller */
+.paths { max-width: 1000px; margin-left: auto; margin-right: auto; gap: 26px; }
+.path-body { padding: 24px 26px 26px; }
+.path-body h3 { font-size: 1.7rem; }
+/* Smaller gap before "Simple from start to finish" */
+.section:has(.paths) { padding-bottom: 48px; }
+.section:has(.paths) + .section:has(.steps) { padding-top: 36px; }
+.section:has(.paths) + .section:has(.steps) .center { margin-bottom: 32px !important; }
+@media (max-width: 640px) {
+  .hero-plain .hero-inner { padding-top: 26px; padding-bottom: 30px; }
+  .hero-plain .hero-card { padding: 20px 18px; }
+  .trust + .section { padding-top: 36px; }
+}
+
+/* ===== Homepage "three steps": icon badges joined by a gold line (7 Dec) ===== */
+.steps-visual { position: relative; gap: 32px; }
+.steps-visual::before { content: ""; position: absolute; top: 44px; left: 16.66%; right: 16.66%; border-top: 1px dashed var(--gold); z-index: 0; }
+.steps-visual .step { position: relative; z-index: 1; padding: 0 12px; }
+.steps-visual .step::before { content: none; }
+.step-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); box-shadow: 0 0 0 8px #fff; margin-bottom: 18px; transition: transform .25s, background .25s; }
+.step-icon i { font-size: 2.1rem; color: var(--gold-text); }
+.step-icon b { position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--serif); font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.steps-visual .step:hover .step-icon { transform: translateY(-3px); background: #fff; }
+.steps-visual .step h4 { font-size: 1.45rem; margin-bottom: 8px; }
+.steps-visual .step p { max-width: 290px; margin: 0 auto; }
+@media (max-width: 980px) { .steps-visual { grid-template-columns: 1fr 1fr 1fr; gap: 18px; } }
+@media (max-width: 640px) {
+  .steps-visual { grid-template-columns: 1fr; gap: 28px; }
+  .steps-visual::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { .step-icon { transition: none; } }
+.section:has(.paths) .narrow { max-width: 960px; }
+.section:has(.paths) h2, .steps-visual h4 { text-wrap: balance; }
+
+/* ===== Homepage reviews: white section with its own heading (7 Dec) ===== */
+.reviews-section { padding-top: 40px; }
+.reviews-section .review { background: var(--ivory); border: 1px solid var(--line); border-radius: 6px; padding: 36px 40px 30px; }
+@media (max-width: 640px) { .reviews-section .review { padding: 28px 20px 24px; } }
+
+/* ===== Weddings / parties cards: wider and shorter (7 Dec) ===== */
+.paths { max-width: 1120px; gap: 28px; }
+.path-media { aspect-ratio: 16 / 9; }
+.path-body { padding: 22px 28px 24px; }
+.path-body h3 { font-size: 1.6rem; margin-bottom: 6px; }
+.path-body p { margin-bottom: .6em; }
+.section:has(.paths) h2 { font-size: clamp(2.2rem, 4vw, 3rem); }
+
+/* "Send your details..." on one line on desktop */
+@media (min-width: 861px) { .hero-card-head p { white-space: nowrap; max-width: none; } }
+
+
+/* ===== Venue logos in the "Trusted by" strip (7 Dec) ===== */
+.trust-logo { display: block; height: 48px; width: auto; max-width: 170px; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .25s, opacity .25s; }
+.trust-list li:hover .trust-logo { filter: none; opacity: 1; }
+@media (max-width: 760px) { .trust-logo { height: 38px; max-width: 140px; } }
+
+/* ===== "Trusted by" strip as a slow scrolling slideshow (7 Dec) ===== */
+.trust-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.trust-marquee .trust-list { display: flex !important; flex-direction: row !important; flex-wrap: nowrap; gap: 0; width: max-content; max-width: none; margin: 0; justify-content: flex-start; }
+.trust-marquee .trust-list li { flex: none; white-space: nowrap; padding: 4px clamp(24px, 3vw, 44px); border-left: 1px solid var(--line); grid-column: auto; }
+.trust-marquee .trust-list li:first-child { border-left: 0; }
+.trust-marquee.is-moving .trust-list { animation: trust-scroll 32s linear infinite; }
+.trust-marquee.is-moving:hover .trust-list { animation-play-state: paused; }
+@keyframes trust-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .trust-marquee.is-moving .trust-list { animation: none; } .trust-marquee { -webkit-mask-image: none; mask-image: none; } .trust-marquee .trust-list { flex-wrap: wrap; justify-content: center; width: auto; } .trust-marquee .trust-list li[aria-hidden] { display: none; } }
+
+/* ===== Slim "Got a date in mind?" sign-off (7 Dec) ===== */
+.cta-band.cta-slim { padding: 44px 0; }
+.cta-slim .container { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.cta-slim h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.trust-marquee .trust-list li:nth-child(odd), .trust-marquee .trust-list li:last-child { grid-column: auto; }
+@media (max-width: 760px) { .trust-marquee .trust-list li { font-size: 1.1rem; padding: 4px 22px; border-left: 1px solid var(--line); } .trust-marquee .trust-list li:first-child { border-left: 0; } }
+
+/* ===== Header, hero and form polish (7 Dec) ===== */
+/* Bigger logo */
+.site-header .logo-word { font-size: 2.5rem; }
+.site-header .logo-strap span.txt { font-size: .66rem; }
+.site-header .logo-strap span.rule { width: 26px; }
+/* Larger menu text with more space between items */
+@media (min-width: 981px) {
+  .nav { gap: 34px; }
+  .nav a { font-size: .8rem; letter-spacing: .12em; }
+}
+@media (max-width: 1320px) and (min-width: 981px) { .nav { gap: 22px; } .nav a { font-size: .72rem; letter-spacing: .1em; } .site-header .logo-word { font-size: 2.2rem; } }
+@media (max-width: 1120px) and (min-width: 981px) { .nav { gap: 14px; } .nav a { font-size: .66rem; letter-spacing: .08em; } .site-header .logo-word { font-size: 2rem; } }
+/* Champagne gold Contact button (all pages) */
+.nav a.nav-cta, .nav a.nav-cta[aria-current="page"] { background: var(--gold); color: var(--ink); font-weight: 600; letter-spacing: .08em; }
+.nav a.nav-cta:hover { background: var(--gold-light); color: var(--ink); }
+/* Homepage: bigger, bolder heading */
+.hero-plain h1 { font-size: clamp(2.8rem, 6.2vw, 4.8rem); line-height: 1.04; margin-bottom: 10px; letter-spacing: -.005em; }
+.hero-plain .lead { font-size: 1.12rem; margin-bottom: 26px; }
+/* Homepage: smaller enquiry form so it doesn't dominate */
+.hero-plain .hero-card { max-width: 780px; padding: 18px 24px 18px; }
+.hero-plain .hero-card-head { padding-bottom: 10px; margin-bottom: 14px; }
+.hero-plain .hero-card-head h2 { font-size: 1.4rem; }
+.hero-plain .hero-card-head p { font-size: .84rem; }
+.hero-plain .hero-form { gap: 10px 14px; }
+.hero-plain .hero-form label { font-size: .62rem; margin-bottom: 4px; }
+.hero-plain .hero-form input, .hero-plain .hero-form select { height: 42px; line-height: 42px; font-size: .9rem; }
+.hero-plain .hero-submit .btn { padding: 12px 22px; font-size: .86rem; }
+.hero-plain .hero-note { font-size: .8rem; }
+@media (max-width: 560px) { .site-header .logo-word { font-size: 2rem; } }
+
+/* ===== Readability pass (7 Dec): bigger body text, stronger contrast, fewer italics ===== */
+/* Stronger contrast: gold text and grey text darkened to about 5.2:1 on cream (was 3.6:1 and 3.4:1) */
+:root { --gold-text: #7E6430; --muted: #6B6672; --ink-soft: #4A4751; }
+.site-footer .footer-bottom, .site-footer .footer-bottom a { color: #A8A4B2; }
+/* Bigger body text throughout */
+body { font-size: 17px; }
+.lead { font-size: 1.15rem; }
+.step p, .steps-visual .step p, .why p, .icon-item p, .tile .tile-body p, .addon p, .faq details p, .pkg ul, .path-body p, .venue p, .card p, .host-list li, .agency-small { font-size: 1.02rem; }
+.kicker { font-size: .78rem; }
+.price-note { font-size: .9rem; }
+.review cite { font-size: .8rem; }
+.venue .meta { font-size: .92rem; }
+.trust .trust-label { font-size: 1rem; }
+.site-footer { font-size: .98rem; }
+.form label, .hero-form label { color: var(--ink-soft); }
+/* Fewer italics: heading highlights stay gold (or purple on the party page) but upright. The homepage and party-page main headlines keep their italic accent. */
+h2 em, h3 em, h4 em, .path-body h3 em { font-style: normal; }
+
+/* ===== Weddings / parties cards: matching size, spacing and a clearer call to action (7 Dec) ===== */
+.paths { align-items: stretch; }
+.path { border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(20,27,60,.08); }
+.path-party { border-color: rgba(185,160,245,.35); }
+.path-media { aspect-ratio: 16 / 9; position: relative; }
+.path-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.28) 100%); pointer-events: none; }
+.path-body { padding: 26px 30px 28px; gap: 4px; }
+.path-body .kicker { margin-bottom: 8px; }
+.path-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
+.path-body p { margin-bottom: 18px; min-height: 3.4em; }
+.path-link { align-self: flex-start; margin-top: auto; padding: 11px 20px; border-radius: 4px; font-size: .9rem; transition: background .2s, color .2s, border-color .2s; }
+.path-wed .path-link { border: 1.5px solid var(--gold); color: var(--ink); }
+.path-wed:hover .path-link { background: var(--gold); border-color: var(--gold); }
+.path-party .path-link { border: 1.5px solid var(--purple-light); color: #fff; }
+.path-party:hover .path-link { background: var(--purple); border-color: var(--purple); }
+@media (max-width: 720px) { .path-body { padding: 22px 22px 24px; } .path-body p { min-height: 0; } }
+.path-body p.kicker { min-height: 0; margin-bottom: 10px; font-size: .78rem; }
+
+/* ===== Service cards: whole card clickable, clearer hover and focus (7 Dec) ===== */
+.path { cursor: pointer; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.path:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(20,27,60,.16); }
+.path-wed:hover { border-color: var(--gold); }
+.path-party:hover { border-color: var(--purple-light); }
+.path:hover .path-media img { transform: scale(1.05); }
+.path:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .path, .path:hover, .path:hover .path-media img { transform: none; transition: none; } }
+
+/* ===== "Trusted by" more prominent (7 Dec) ===== */
+.trust { background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trust .container { padding-top: 38px; padding-bottom: 36px; }
+.trust .trust-label { font-family: var(--sans); font-size: .82rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 8px; }
+.trust-sub { text-align: center; color: var(--ink-soft); font-size: 1.02rem; margin: 0 auto 22px; max-width: 720px; }
+.trust-marquee .trust-list li { font-size: clamp(1.4rem, 2.2vw, 1.85rem); color: var(--ink); }
+.trust-logo { height: 58px; max-width: 190px; opacity: .85; }
+.trust + .section { padding-top: 56px; }
+
+/* ===== Three simple steps: bigger icons, clearer headings, soft background (7 Dec) ===== */
+.steps-section { background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-top: 64px !important; padding-bottom: 72px; }
+.steps-section .steps-visual::before { top: 56px; }
+.steps-section .step-icon { width: 112px; height: 112px; background: #fff; box-shadow: 0 0 0 10px var(--ivory), 0 10px 24px rgba(20,27,60,.08); }
+.steps-section .step-icon i { font-size: 2.8rem; }
+.steps-section .step-icon b { width: 34px; height: 34px; font-size: 1.15rem; }
+.steps-section .step h4 { font-family: var(--sans); font-size: 1.12rem; font-weight: 600; letter-spacing: .01em; margin: 6px 0 10px; color: var(--ink); }
+
+/* ===== Why choose Boogie Nights (7 Dec) ===== */
+.why-section { padding-top: 72px; padding-bottom: 64px; }
+.why-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; }
+.why-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 30px 24px 28px; text-align: left; transition: border-color .25s, box-shadow .25s; }
+.why-card:hover { border-color: var(--gold); box-shadow: 0 14px 32px rgba(20,27,60,.08); }
+.why-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); margin-bottom: 16px; }
+.why-icon i { font-size: 1.6rem; color: var(--gold-text); }
+.why-card h3 { font-family: var(--sans); font-size: 1.08rem; font-weight: 600; margin: 0 0 8px; color: var(--ink); line-height: 1.3; }
+.why-card p { font-size: 1rem; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+@media (max-width: 980px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .why-grid { grid-template-columns: 1fr; } }
+.why-section + .reviews-section { padding-top: 24px; }
+.trust .trust-name { font-size: inherit; color: inherit; font-family: var(--serif); }
+.trust-sub { max-width: 860px; text-wrap: balance; }
+
+/* ===== Homepage reviews: side-by-side review cards (7 Dec) ===== */
+.review-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px; max-width: 1040px; margin: 0 auto; }
+.review-card-v2 { margin: 0; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 30px 32px 32px; box-shadow: 0 12px 30px rgba(20,27,60,.07); position: relative; }
+.review-card-v2::after { content: "\201C"; position: absolute; top: 6px; right: 24px; font-family: var(--serif); font-size: 6rem; line-height: 1; color: var(--gold); opacity: .22; }
+.rc-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.rc-avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--gold-light); font-family: var(--sans); font-weight: 600; font-size: .9rem; letter-spacing: .06em; display: flex; align-items: center; justify-content: center; }
+.rc-name { margin: 0; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.rc-role { margin: 0; font-size: .9rem; color: var(--ink-soft); line-height: 1.4; }
+.review-card-v2 .stars { margin-bottom: 12px; letter-spacing: .2em; }
+.review-card-v2 blockquote { margin: 0; font-family: var(--serif); font-size: 1.32rem; line-height: 1.5; color: var(--ink); }
+.review-more { text-align: center; margin: 28px 0 0; }
+.review-more a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--gold-text); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+.review-more a:hover { color: var(--ink); }
+@media (max-width: 760px) { .review-grid { grid-template-columns: 1fr; } .review-card-v2 { padding: 26px 22px; } .review-card-v2 blockquote { font-size: 1.18rem; } }
+
+/* ===== Homepage gallery: heading and feature layout, placeholders kept (7 Dec) ===== */
+.gallery-section { padding-top: 64px; padding-bottom: 72px; }
+.gallery-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 14px; }
+.gallery-grid .media { min-height: 0; border-radius: 8px; }
+.gallery-grid .media:first-child { grid-row: span 2; }
+.gallery-grid .media:last-child { grid-column: span 2; }
+@media (max-width: 760px) { .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 160px 160px; } .gallery-grid .media:first-child { grid-column: span 2; grid-row: auto; } .gallery-grid .media:last-child { grid-column: span 2; } }
+
+/* ===== "Got a date in mind?" and footer in the same navy-purple as the top banner (7 Dec) ===== */
+.cta-band.cta-slim {
+  background:
+    radial-gradient(ellipse 50% 90% at 100% 100%, rgba(124,92,214,.32), transparent 70%),
+    radial-gradient(ellipse 40% 80% at 0% 0%, rgba(214,178,110,.18), transparent 70%),
+    linear-gradient(180deg, #1B2252 0%, #121838 100%);
+  color: #fff; border-top: 0; padding: 64px 0;
+}
+.cta-band.cta-slim h2 { color: #fff; font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.cta-band.cta-slim h2 em { color: var(--gold-light); }
+.cta-band.cta-slim .btn { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.cta-band.cta-slim .btn:hover { background: var(--gold-light); box-shadow: 0 10px 26px rgba(194,162,106,.35); }
+.site-footer, .theme-party .site-footer { background: linear-gradient(180deg, #121838 0%, #0E1330 100%); color: #C9CDE3; }
+.site-footer .footer-brand p, .footer-contact li { color: #C9CDE3; }
+.site-footer .footer-top { border-bottom: 0; }
+.site-footer .footer-bottom { border-top-color: rgba(255,255,255,.12); }
+.cta-slim + .site-footer, main:has(.cta-slim) + .site-footer { border-top: 1px solid rgba(217,190,133,.18); }
+
+/* ===== Consistent buttons (7 Dec) =====
+   Every button: same height, padding, corner radius and typography.
+   Primary = champagne gold with dark text (purple on the Discos & Parties page, its theme colour).
+   Secondary = outlined. */
+.btn, .path-link, .hero-plain .hero-submit .btn, .cta-band.cta-slim .btn {
+  min-height: 50px; padding: 0 26px; border-radius: 4px; border-width: 1.5px; border-style: solid;
+  font-family: var(--sans); font-size: .95rem; font-weight: 600; letter-spacing: .02em; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-transform: none;
+}
+.btn-dark, .btn-gold, .cta-band.cta-slim .btn { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.btn-dark:hover, .btn-gold:hover, .cta-band.cta-slim .btn:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); box-shadow: 0 10px 24px rgba(194,162,106,.32); }
+.btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-outline-light { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }
+.btn-outline-light:hover { background: #fff; border-color: #fff; color: var(--navy); }
+.btn-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+.btn-purple:hover { background: var(--purple-hover); border-color: var(--purple-hover); }
+.theme-party .cta-party .btn-purple { background: #fff; border-color: #fff; color: var(--navy); }
+.path-link { min-height: 46px; padding: 0 22px; }
+.nav a.nav-cta { border-radius: 4px; font-weight: 600; }
+@media (max-width: 560px) { .btn-row .btn, .hero-submit .btn { width: 100%; } }
+
+/* ===== Footer: clearer columns and spacing (7 Dec) ===== */
+.site-footer { padding-top: 80px; font-size: 1rem; line-height: 1.6; }
+.site-footer .footer-top { grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 56px; padding-bottom: 60px; }
+.site-footer h4 { font-size: .78rem; letter-spacing: .2em; margin: 4px 0 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(217,190,133,.25); }
+.site-footer ul { gap: 13px; }
+.site-footer a { color: #E4E6F2; }
+.footer-brand p { color: #C9CDE3; font-size: 1rem; max-width: 330px; }
+.footer-contact li { gap: 12px; align-items: flex-start; }
+.footer-contact i { margin-top: 3px; }
+.footer-review { margin-top: 22px; }
+.site-footer .footer-bottom { padding: 24px 0 28px; font-size: .85rem; }
+@media (max-width: 980px) { .site-footer .footer-top { grid-template-columns: 1fr 1fr; gap: 44px 36px; } }
+@media (max-width: 560px) {
+  .site-footer { padding-top: 56px; }
+  .site-footer .footer-top { grid-template-columns: 1fr 1fr; gap: 36px 24px; padding-bottom: 40px; }
+  .footer-brand, .site-footer .footer-col:last-child { grid-column: 1 / -1; }
+  .site-footer .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* ===== Subtle animations (7 Dec): content fades up gently as it scrolls into view ===== */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--reveal-delay, 0s); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.why-card, .review-card-v2, .step-icon { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease; }
+.why-card:hover, .review-card-v2:hover { transform: translateY(-4px); }
+.footer-col a { transition: color .2s, padding-left .2s; }
+.footer-col a:hover { padding-left: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-visible { opacity: 1; transform: none; transition: none; }
+  .why-card:hover, .review-card-v2:hover { transform: none; }
+}
+/* once revealed, cards go back to their quick hover timing */
+.path.reveal.is-visible, .why-card.reveal.is-visible, .review-card-v2.reveal.is-visible, .tile.reveal.is-visible, .ptile.reveal.is-visible { transition: opacity .7s ease, transform .25s ease, box-shadow .25s ease, border-color .25s ease; transition-delay: 0s; }
+
+/* ===== Responsive fixes (7 Dec) ===== */
+/* "Explore…" buttons on the service cards stay on one line */
+.path-link { white-space: nowrap; }
+@media (max-width: 980px) { .path-link { font-size: .88rem; padding: 0 18px; } }
+@media (max-width: 560px) { .path-link { align-self: stretch; } }
+/* Parties page event tiles: one per row on phones so the labels never overlap */
+@media (max-width: 560px) {
+  .ptiles { grid-template-columns: 1fr; gap: 14px; }
+  .ptile { aspect-ratio: 16 / 9; }
+  .ptile-name { font-size: 1.5rem; left: 20px; bottom: 44px; }
+  .ptile-cta { left: 20px; bottom: 16px; font-size: .85rem; }
+}
+/* Three-card rows (e.g. party packages) use two balanced columns on tablets, with the last card centred */
+@media (max-width: 980px) and (min-width: 641px) {
+  .grid-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 14px); justify-self: center; width: 100%; }
+}
